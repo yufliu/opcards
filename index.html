@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Piece TCG Flipping — The Course</title>
+<meta name="description" content="A research-driven course on One Piece TCG flipping & investing — built via multi-agent research, bull/bear debate, and independent fact-check (July 2026).">
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#141b24; --card:#1a2330; --card2:#1f2a3a;
+    --ink:#e8e2d5; --ink-dim:#9aa4b2; --gold:#d4a94e; --gold-soft:#e8c87a;
+    --red:#c3423f; --teal:#4ea8a0; --line:#2a3648;
+    --mono:'SF Mono',ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  a{color:var(--gold-soft);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* progress bar */
+  #prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--red));width:0%;z-index:99}
+
+  /* nav */
+  nav{position:sticky;top:0;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50;overflow-x:auto;white-space:nowrap}
+  nav .wrap{max-width:1060px;margin:0 auto;padding:10px 20px;display:flex;gap:4px;align-items:center}
+  nav a{color:var(--ink-dim);font-size:13px;font-weight:600;padding:6px 11px;border-radius:6px;letter-spacing:.02em}
+  nav a:hover{color:var(--gold-soft);background:var(--card);text-decoration:none}
+  nav a.brand{color:var(--gold);font-size:14px;padding-right:14px}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* hero */
+  header{padding:64px 0 40px;background:
+    radial-gradient(ellipse 80% 60% at 70% -10%, rgba(212,169,78,.13), transparent),
+    radial-gradient(ellipse 60% 50% at 20% 0%, rgba(195,66,63,.10), transparent)}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+  h1{font-size:clamp(30px,5.5vw,52px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+  h1 .g{color:var(--gold)}
+  .sub{color:var(--ink-dim);font-size:18px;max-width:720px;margin:18px 0 26px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px}
+  .badge{font-family:var(--mono);font-size:12px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink-dim)}
+  .badge b{color:var(--gold-soft);font-weight:600}
+
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+  h2 .num{color:var(--red);font-family:var(--mono);font-size:16px;margin-right:10px;vertical-align:2px}
+  .lede{color:var(--ink-dim);margin-bottom:26px;max-width:780px}
+  h3{font-size:17px;font-weight:700;color:var(--gold-soft);margin:26px 0 10px}
+
+  .verdict{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--gold);border-radius:14px;padding:24px 26px;margin-bottom:28px}
+  .verdict .tag{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .verdict p{font-size:17px}
+  .verdict b{color:var(--gold-soft)}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .card h4{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+  .card h4 .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--mono);font-size:12px;margin-right:9px}
+  .card p{font-size:14px;color:var(--ink-dim)}
+  .card p b,.card p .hi{color:var(--ink)}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+  th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);padding:10px 12px;border-bottom:1px solid var(--line)}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--ink-dim);vertical-align:top}
+  td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .tablecard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;overflow-x:auto}
+
+  .callout{border-left:3px solid var(--teal);background:var(--card);border-radius:0 10px 10px 0;padding:16px 20px;margin:18px 0;font-size:15px}
+  .callout.warn{border-left-color:var(--red)}
+  .callout.gold{border-left-color:var(--gold)}
+  .callout .t{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;color:var(--teal)}
+  .callout.warn .t{color:var(--red)}
+  .callout.gold .t{color:var(--gold)}
+
+  ul.clean{list-style:none}
+  ul.clean li{padding:9px 0 9px 26px;position:relative;color:var(--ink-dim);font-size:15px;border-bottom:1px dashed var(--line)}
+  ul.clean li:last-child{border-bottom:none}
+  ul.clean li::before{content:"◆";position:absolute;left:2px;color:var(--gold);font-size:11px;top:13px}
+  ul.clean li b{color:var(--ink)}
+  ul.clean.x li::before{content:"✕";color:var(--red);font-size:13px;top:10px}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;color:var(--gold);font-size:20px;font-weight:400}
+  details[open] summary::after{content:"–"}
+  summary .mo{font-family:var(--mono);font-size:12px;color:var(--teal);min-width:110px}
+  details .body{padding:0 20px 18px;color:var(--ink-dim);font-size:14.5px}
+  details .body b{color:var(--ink)}
+
+  .price-strip{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .chip{font-family:var(--mono);font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink-dim)}
+  .chip b{color:var(--gold-soft);font-weight:600}
+  .chip.hot{border-color:var(--gold)}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--ink-dim);font-size:13.5px}
+  footer .mono{font-family:var(--mono);font-size:12px}
+  .foot-note{max-width:760px}
+  @media(max-width:640px){ .sub{font-size:16px} section{padding:36px 0} }
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">🏴‍☠️ OP TCG Course</a>
+  <a href="#eighty">80/20</a>
+  <a href="#market">Market</a>
+  <a href="#sealed">Sealed</a>
+  <a href="#singles">Singles</a>
+  <a href="#people">People</a>
+  <a href="#ops">Ops</a>
+  <a href="#path">Path</a>
+  <a href="#secrets">Secrets</a>
+  <a href="#unknowns">Unknowns</a>
+</div></nav>
+
+<header id="top"><div class="wrap">
+  <div class="kicker">Research-driven · Debate-tested · July 2026</div>
+  <h1>One Piece TCG Flipping<br><span class="g">The Course</span></h1>
+  <p class="sub">Everything needed to go from zero to a top-5% One Piece TCG flipper — built from an 81-finding research sweep, stress-tested by a bull-vs-bear debate, corrected by an independent fact-check, and ruled on by a judge.</p>
+  <div class="badges">
+    <span class="badge"><b>81</b> research findings</span>
+    <span class="badge"><b>17</b> claims fact-checked</span>
+    <span class="badge"><b>$2–10K</b> recommended bankroll</span>
+    <span class="badge"><b>12–24 mo</b> path to operator</span>
+  </div>
+</div></header>
+
+<!-- ============ 80/20 ============ -->
+<section id="eighty"><div class="wrap">
+  <h2><span class="num">§0</span>The 80/20 — read this, skip the rest until needed</h2>
+
+  <div class="verdict">
+    <div class="tag">⚖️ The Verdict (bull vs bear, adjudicated)</div>
+    <p><b>Split decision: the bear won on capital, the bull won on process.</b> This works as a disciplined side operation at <b>$2K–$10K</b> — realistically a few hundred to low thousands per month by months 12–18. It will not beat a good real-estate or career lane per hour. <b>"Top 5%" is reached by becoming an operator</b> — MSRP sourcing pipeline + owned sales channel + documented P&amp;L — <b>never by market-timing.</b></p>
+  </div>
+
+  <h3>Where the market is (July 2026)</h3>
+  <ul class="clean">
+    <li><b>#3 TCG globally</b> (~$300–400M/yr; passed Yu-Gi-Oh! on TCGplayer GMV Q4 2025 — caveat: YGO had no new sets that window).</li>
+    <li><b>Past the blow-off top.</b> Parabolic Nov 2025–Jan 2026 (OP index +119%/6mo; Netflix S2 drove Luffy cards +215% YoY). Now correcting: OP-13 boxes ~$700 → ~$470; EB-03 ~$600 → ~$408.</li>
+    <li><b>Bandai dismantled flipper edges in H1 2026</b>: simultaneous global releases, MSRP lotteries, reprint priority to game stores, shrink-removal at Official Shops. The 2022–2025 returns (OP-01: $100 → $1,700) came from a regime that no longer exists.</li>
+  </ul>
+
+  <h3>The 7 rules — this is the whole system</h3>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h4><span class="n">1</span>Never pay above MSRP for anything &lt; 6 months old</h4><p>Entries = Premium Bandai chance-to-buy lotteries (enter <b>every</b> window — a free option), LGS preorders, tracked big-box drops (Restockd / Trackalacker; Target &amp; Walmart run 2-per-person limits).</p></div>
+    <div class="card"><h4><span class="n">2</span>Sell on reprint <i>announcement</i>, not arrival</h4><p>Bandai telegraphs every crash weeks-to-months ahead. OP-13 crashed on the announcement day. Sell exposed inventory that day — then buy the reprint back at MSRP through the lottery.</p></div>
+    <div class="card"><h4><span class="n">3</span>Only sealed with a $1,000+ chase single appreciates</h4><p>OP-01 / OP-05 / OP-09 / OP-13 profile = winners. OP-07 / OP-08 / OP-10 / OP-12 (no grail) sat at or below MSRP for a year+. "Buy every new set" is a losing reflex.</p></div>
+    <div class="card"><h4><span class="n">4</span>Buy the trough, sell the windows</h4><p>Singles: buy 2–4 months post-release or on reprint-dip. Sell into Nov–Dec and pre-catalyst. Next catalyst: <b>Netflix S3 "Battle for Alabasta" (2027, already wrapped)</b> — accumulate Crocodile / Vivi in the late-2026 trough.</p></div>
+    <div class="card"><h4><span class="n">5</span>Grade only on math, never on vibes</h4><p>PSA-10 value ≥ 3× all-in cost, $100+ raw, English, low-pop, pre-screened under angled LED (print lines kill gems). ⚠️ <b>PSA paused all bulk tiers June 2026</b> (~10M backlog) — use CGC Bulk ($15) until it reopens.</p></div>
+    <div class="card"><h4><span class="n">6</span>Verify every comp vs live eBay solds — by language AND print wave</h4><p>Public guides disagree by up to <b>30×</b> (OP-01 quoted $180–$5,675 across sources). Blue bottom = Wave 1 OP-01 first print. This niche's data is contaminated; your spreadsheet is the edge.</p></div>
+    <div class="card"><h4><span class="n">7</span>Position sizing is survival</h4><p>No product &gt;20% of bankroll · 15% cash always · nothing you can't hold illiquid 12 months · funded only from speculative capital.</p></div>
+    <div class="card" style="border-color:var(--gold)"><h4>⚡ The move available today</h4><p>Premium Bandai is selling <b>OP-13 reprint boxes at ~$120 MSRP vs ~$470 secondary</b> (Aug 2026 delivery). Enter that lottery + every other window. Preorder <b>OP-17 (Aug 26 — first Treasure Rare)</b> at MSRP. Buy <b>zero</b> secondary-priced recent sealed until reprint supply lands.</p></div>
+  </div>
+
+  <h3>The money</h3>
+  <div class="tablecard"><table>
+    <tr><th>Tier</th><th>Capital</th><th>Months</th><th>What it does</th></tr>
+    <tr><td>1 — Learn</td><td>$1–2K</td><td>1–4</td><td>MSRP-only entries; 10–20 cheap singles flips to grind TCGplayer seller level; expect ~breakeven — the return is education + accounts</td></tr>
+    <tr><td>2 — Core</td><td>$2–5K</td><td>4–12</td><td>50–60% MSRP-sourced sealed · 25–30% dip-window singles · 15–20% cash; first CGC grading batch</td></tr>
+    <tr><td>3 — Scale</td><td>$10–20K</td><td>12–24</td><td><b>Only if realized net margin &gt;15% after fees:</b> case-level LGS preorders, graded manga-rare book (≤25%), optional Whatnot / content channel</td></tr>
+  </table></div>
+  <p style="color:var(--ink-dim);font-size:14.5px">Fees eat ~13–15% per sale. A flip must clear ~25% gross to be worth doing. File Schedule C from day one — deducting COGS/fees/supplies/tables/mileage is itself an edge over cash-basis competitors.</p>
+
+  <div class="callout gold">
+    <div class="t">What top 5% actually looks like (12–24 months)</div>
+    A repeatable MSRP pipeline of 10+ cases/year via LGS relationships · one owned sales channel (Whatnot lives or the wide-open OPTCG-finance content seat — no incumbent above ~58K subs) · a documented multi-cycle P&amp;L. Almost nobody in the niche can show all three. That's the moat — not price prediction.
+  </div>
+</div></section>
+
+<!-- ============ MARKET ============ -->
+<section id="market"><div class="wrap">
+  <h2><span class="num">§1</span>Market map — how we got here</h2>
+  <p class="lede">Launched July 2022 (JP) / December 2022 (EN). Four years of history, zero complete market cycles — every number below is a lesson, not a law.</p>
+  <div class="grid g2">
+    <div class="card"><h4>2023 → mid-2024 · The first crash</h4><p>Hypergrowth, then Bandai's reprint waves crushed EN sealed ~50% in weeks. <b>OP-01: $475 → $204 in one month</b> (May 2024). OP-06 buyers at $169 were down 45% by August. Lesson: main sets carry real reprint risk for 12–18 months.</p></div>
+    <div class="card"><h4>Late 2025 · Mania</h4><p>OP-13 "Carrying On His Will": $120 MSRP → ~$700 by Jan 2026 (+486%/3mo). Boxes +47% in a single month. Card Ladder OP index +119% over 6 months — unmatched by any established TCG.</p></div>
+    <div class="card"><h4>Mar 2026 · The catalyst top</h4><p>Netflix live-action S2 premiered Mar 10; Luffy cards +215% YoY; Sports Illustrated called demand "insatiable." Classic blow-off while the market was already extended.</p></div>
+    <div class="card"><h4>H1 2026 · Regime change</h4><p>Reprint announcements (OP-13/EB-03), chance-to-buy lotteries, reprint priority to organized-play stores, shrink-removal at US Official Shops (Jan 13), first simultaneous global release (OP-16, Jun 12). <b>Bandai is optimizing against the flipper.</b></p></div>
+  </div>
+
+  <h3>Structural truths</h3>
+  <ul class="clean">
+    <li><b>Bandai is an adversarial counterparty.</b> "The Best" (PRB) reprint sets exist to crush singles prices: Katakuri $80 → $11 · Brook EB01-046 $25 → $1.50 (−94%). Everything is reprintable — the June 2026 EB-03 reprint killed the "Extra Boosters are never reprinted" rule mid-research.</li>
+    <li><b>The English premium was an allocation artifact.</b> JP OP-01 ~$276 vs EN $1,700 for identical cards — created by the Japan-first window that simultaneous release just closed. Whether the premium persists is genuinely unresolved; EN keeps the liquidity edge either way.</li>
+    <li><b>vs Pokemon/MTG:</b> higher growth beta, thinner high-end liquidity, tiny graded pop (~200–400K PSA vs millions), no Reserved List equivalent, single-IP risk. MetaZoo (top-10 game → −80% in months) is the young-TCG cautionary tale. Manga ends ~2030–2033: multi-year runway, terminal date.</li>
+    <li><b>April 2026 Standard rotation</b> pushed OP-01–OP-04 out of tournament play — but <b>Block X protects all Manga Rares as legal in perpetuity</b> (fact-checked). Only card class with structurally protected dual demand.</li>
+  </ul>
+</div></section>
+
+<!-- ============ SEALED ============ -->
+<section id="sealed"><div class="wrap">
+  <h2><span class="num">§2</span>Sealed playbook</h2>
+  <p class="lede">English box prices, July 2026 (eBay-sold averages via PriceCharting; MSRP ~$95–120). Verify before acting — and always confirm language + print wave.</p>
+  <div class="price-strip">
+    <span class="chip hot">OP-01 <b>$1,700</b></span><span class="chip">OP-02 <b>$590</b></span><span class="chip">OP-03 <b>$571</b></span><span class="chip">OP-04 <b>$468</b></span><span class="chip hot">OP-05 <b>$1,100</b></span><span class="chip">OP-06 <b>$349</b></span><span class="chip">OP-07 <b>$276</b></span><span class="chip">OP-08 <b>$230</b></span><span class="chip hot">OP-09 <b>$648</b></span><span class="chip">OP-10 <b>$234</b></span><span class="chip">OP-11 <b>$490</b></span><span class="chip">OP-12 <b>$252</b></span><span class="chip">OP-13 <b>$490</b></span><span class="chip hot">EB-01 <b>$852</b></span><span class="chip">EB-02 <b>$667</b></span><span class="chip hot">PRB-01 <b>$858</b></span>
+  </div>
+
+  <div class="callout">
+    <div class="t">The lifecycle every EN main set follows</div>
+    MSRP → day-1 secondary 1.3–2.5× on hype → <b>dip toward/below MSRP during the 12–18-month reprint window</b> → 2–5× at years 2–3 <i>if</i> it holds top chase cards. Your buy window is the dip, never the hype.
+  </div>
+
+  <h3>Case studies to internalize</h3>
+  <div class="grid g2">
+    <div class="card"><h4>OP-05 — the round trip</h4><p>$272 release → $122 (Jul 2024 reprints) → <b>$1,100</b> (Jul 2026). The trough buyer 9×'d; the release buyer sat through −55% first.</p></div>
+    <div class="card"><h4>OP-08 — the flop</h4><p>Below MSRP for 6+ months; preorder flippers lost money after fees. Sets without a grail lag — check the chase list before preordering.</p></div>
+    <div class="card"><h4>OP-13 — velocity &amp; reprint risk, live</h4><p>$157 (Nov 2025) → $280 (Dec) → $700 (Jan) → <b>$470</b> now, with an MSRP reprint landing Aug 2026. The Nov buyer made a documented ~78% two-month flip. The Jan buyer is exit liquidity.</p></div>
+    <div class="card"><h4>PRB-01 — best flip of 2025</h4><p><b>$55 at MSRP → $858.</b> New premium/EB-class product at MSRP is the single highest-probability flip each cycle — now sized for reprint risk, since EB-03 broke the "never reprinted" precedent.</p></div>
+  </div>
+
+  <h3>Sourcing at MSRP</h3>
+  <ul class="clean">
+    <li><b>Premium Bandai chance-to-buy lotteries</b> — free options; enter every window.</li>
+    <li><b>LGS preorder relationships</b> — distributor accounts (GTS / Southern Hobby / PHD / Universal) require a real brick-and-mortar storefront, so the solo path is buying a shop's allocation overflow at cost-plus.</li>
+    <li><b>Big-box drops</b> — Target/Walmart, 2-per-person; track with Restockd / Trackalacker.</li>
+    <li><b>Vendor rows at shows</b> — see §5.</li>
+  </ul>
+
+  <h3>Sealed don'ts</h3>
+  <ul class="clean x">
+    <li>Japanese boxes as appreciation plays — Bandai prints JP to demand (JP OP-01 ~$276 vs $1,700 EN). JP = God-Pack fun + singles sourcing only.</li>
+    <li>Secondary-priced recent sealed during a reprint overhang (that's OP-13 right now).</li>
+    <li>Any OP-01-era box without confirming language + wave — <b>blue bottom = Wave 1</b>; wave misidentification is how newcomers overpay 3–4×.</li>
+  </ul>
+</div></section>
+
+<!-- ============ SINGLES ============ -->
+<section id="singles"><div class="wrap">
+  <h2><span class="num">§3</span>Singles &amp; grading</h2>
+  <p class="lede">The chase hierarchy, top to bottom — with the grading math corrected for the June 2026 PSA pause.</p>
+  <div class="tablecard"><table>
+    <tr><th>Tier</th><th>Examples</th><th>Notes</th></tr>
+    <tr><td>Serialized trophy</td><td>ST01-001 Luffy (500 copies) ¥4M+</td><td>Japan-event grails; consignment territory, not flips</td></tr>
+    <tr><td>Red Manga rares</td><td>OP13-118 Luffy — $4,000–8,500 raw (disputed); $24,100 PSA 10 was a single Jan 2026 sale</td><td>~0.07% pull; the current apex chase</td></tr>
+    <tr><td>Anniversary SP Gold/Silver</td><td>OP11 Gold Luffy ~$3,196</td><td>~0.09% pull — lottery tickets, not flip targets</td></tr>
+    <tr><td>Classic Manga rares</td><td>OP05-119 Gear 5 Luffy ~$4,165 · OP09-004 Manga Shanks · OP09-118 Roger</td><td>Blue-chip; Block X = rotation-proof</td></tr>
+    <tr><td>Alt-arts &amp; parallels</td><td>OP01-016 Nami — $395–1,017 PSA 10</td><td>Where most graded volume lives; pop-sensitive</td></tr>
+  </table></div>
+
+  <h3>Grading EV — the whole formula</h3>
+  <div class="callout">
+    Grade only if <b>(P(gem) × PSA-10 price) − all-in fees &gt; raw price</b>, AND PSA-10 ≥ 3× cost. A PSA 9 sells 30–60% below a 10 on OPTCG — gem probability dominates everything. Pre-screen under angled LED light: factory print lines, foil micro-scratches, pack-crimp corners, 55/45 centering (PSA tightened 2025).
+  </div>
+  <div class="callout warn">
+    <div class="t">⚠️ Corrected by fact-check</div>
+    <b>PSA paused ALL Value tiers (incl. $24.99 bulk) June 2, 2026</b> — ~10M-card backlog. Route bulk through CGC ($15 / 40d / 25-card min) or pay PSA Regular $79.99 until it reopens. Silver lining: throttled new PSA-10 supply supports existing slab comps.
+  </div>
+  <ul class="clean">
+    <li><b>Pop growth is explosive:</b> Luffy is PSA's #3 most-graded TCG character (50K+ submissions in March 2026 alone). Commodity alt-art PSA-10 premiums compressed to 1.5–2×. <b>Check GemRate pops before every submission.</b></li>
+    <li><b>Grade</b> low-pop, hard-to-center <b>English</b> chases. <b>Never</b> easy-gem JP moderns with rising pops.</li>
+    <li><b>Timing:</b> buy 2–4 months post-release · sell Nov–Dec / post-tournament spikes / pre-catalyst · exit reprint-exposed cards the day a PRB/EB set list drops.</li>
+    <li><b>Avoid</b> pure meta staples near rotation — the documented liquidity trap. Block X Manga Rares are the exception.</li>
+  </ul>
+</div></section>
+
+<!-- ============ PEOPLE ============ -->
+<section id="people"><div class="wrap">
+  <h2><span class="num">§4</span>The people — and the pattern that separates winners</h2>
+  <p class="lede">There is no smpratte/Rudy equivalent native to OPTCG. The finance layer is thin and fragmented — which is itself the opportunity.</p>
+  <div class="grid g3">
+    <div class="card"><h4>📊 Follow for market data</h4><p><b>One Piece of Insight</b> (bi-weekly Market Watch — best dedicated commentary; track record self-reported) · <b>Rohit Gupta</b>, Athlon/Yahoo Finance columns (most-cited dated prices) · <b>Joshua Calixto</b> (TCGplayer) · <b>PokeProfit</b> (box rankings) · <b>Egman Events</b> (tournament coverage — sees meta spikes before prices move).</p></div>
+    <div class="card"><h4>📢 Sentiment gauges, not analysis</h4><p><b>Leonhart</b> (2M subs, actual One Piece dub credit) · TikTok pull accounts · Rudy/Alpha Investments touched OPTCG at the Dec 2023 hype peak. When these surge on One Piece, you're late.</p></div>
+    <div class="card"><h4>🏆 The actual winners</h4><p>Whatnot breakers (<b>elite_rips, junksplayground, hakicardstcg</b>) selling break spots at guaranteed margin — profitable in both directions · LGS/allocation holders capturing the MSRP-to-market gap · grading arbitrageurs on manga rares. <b>None makes public price calls.</b></p></div>
+  </div>
+  <div class="callout warn" style="margin-top:18px">
+    <div class="t">The sobering data point</div>
+    No receipt-level personal flip story could be verified anywhere — flip culture lives in Whatnot/TikTok lives and Discords. The only firsthand P&amp;L found: a Whatnot seller, <b>1,000 sales in 100 days, zero net profit</b>, no sourcing edge. That is the median outcome without allocation access. The gurus monetize content <i>about</i> the market; the operators monetize <i>access and audience</i>.
+  </div>
+</div></section>
+
+<!-- ============ OPS ============ -->
+<section id="ops"><div class="wrap">
+  <h2><span class="num">§5</span>Operations — selling, shows, taxes, fakes</h2>
+  <p class="lede">Channel fee math as of mid-2026. The fee stack inverts at the high end — expensive authenticated pieces are the cheapest inventory to exit per dollar.</p>
+  <div class="tablecard"><table>
+    <tr><th>Channel</th><th>Fees</th><th>Use for</th></tr>
+    <tr><td>TCGplayer</td><td>10.75% + ~2.5% + $0.30 (9.25% Pro)</td><td>Bulk/mid singles — buyers price-shop here. Level 4 (51+ delivered orders) unlocks unlimited listings</td></tr>
+    <tr><td>eBay</td><td>13.25% · <b>~6.6% on $1,000+ cards</b> (promo, revocable) · free PSA authentication $250+</td><td>Slabs &amp; high-end — Authenticity Guarantee kills swap-fraud and fake risk</td></tr>
+    <tr><td>Whatnot</td><td>8% + 2.9% + $0.30 · <b>0% above $1,500</b></td><td>Live rips &amp; moving bulk fast (lower realized prices)</td></tr>
+    <tr><td>Mercari</td><td>Flat 10%</td><td>Secondary outlet</td></tr>
+    <tr><td>PayPal G&amp;S</td><td>3.49% + $0.49</td><td>Cheapest — highest scam risk. <b>Never F&amp;F, ever</b></td></tr>
+    <tr><td>Card shows</td><td>$0 on cash (table $150–400/wknd)</td><td>Cash liquidity + sourcing</td></tr>
+  </table></div>
+  <p style="color:var(--ink-dim);font-size:14.5px;margin-top:8px"><b>Shipping floor:</b> eBay Standard Envelope ~$1.15–1.60 all-in (&lt;$20 cards); tracked bubble mailer $4.50–6. A $3 card sold alone nets ~$1 — bulk belongs in TCGplayer carts.</p>
+
+  <h3>Card shows — the SoCal edge</h3>
+  <ul class="clean">
+    <li><b>Front Row</b> (Pasadena / Vegas, ~$260 six-foot table) · <b>Collect-A-Con</b> (LA + Vegas — biggest anime/TCG circuit) · <b>West Coast Card Show</b> (Anaheim, vendor waitlist).</li>
+    <li>The documented tactic: <b>walk vendor rows at setup with a want list — sports-card dealers systematically misprice anime TCG stock.</b> Vendor your own table only once you have inventory depth (Tier 3).</li>
+  </ul>
+
+  <h3>Taxes</h3>
+  <ul class="clean">
+    <li>Federal 1099-K threshold back to <b>$20K / 200 transactions</b> (OBBBA); some states still $600 — and <b>all profit is taxable regardless of forms</b>.</li>
+    <li>File <b>Schedule C as a dealer</b>: deduct COGS, fees, supplies, tables, mileage, insurance; pay 15.3% SE tax on net. Long-term collector holds cap at the 28% collectibles rate. Bookkeeping discipline is an edge — most competitors have none.</li>
+  </ul>
+
+  <h3>Fakes &amp; protection</h3>
+  <ul class="clean">
+    <li>Bandai has issued official counterfeit alerts; fakes span singles <b>and</b> sealed boxes. Highest-risk zone: raw manga rares &gt;$300 in Facebook groups / shows / no-name stores — buy those only via eBay AG or an LGS.</li>
+    <li>Detection: jeweler's-loupe print-dot pattern + back-color comparison vs a known-real common (OPTCG has no Pokémon-style texture tell).</li>
+    <li>Infrastructure: Collectr Pro ($4.99/mo) for portfolio tracking · collectibles insurance ~$49/yr per $10K (homeowners policies won't cover it).</li>
+  </ul>
+</div></section>
+
+<!-- ============ PATH ============ -->
+<section id="path"><div class="wrap">
+  <h2><span class="num">§6</span>The path — month by month</h2>
+  <p class="lede">Budget ~5–8 hrs/week for Tiers 1–2; the operator fork is 15+. Standing rule from the debate: if this ever crowds a better lane, it loses.</p>
+
+  <details open><summary><span class="mo">Months 1–2</span> Infrastructure &amp; MSRP pipeline <span style="font-weight:400;color:var(--ink-dim)">(Jul–Aug 2026)</span></summary><div class="body">
+    Open eBay + TCGplayer seller accounts; start grinding to TCGplayer Level 4 with cheap singles. Set up Collectr, a P&amp;L spreadsheet, and Schedule C bookkeeping from day one. <b>Enter every Premium Bandai chance-to-buy</b> (OP-13, EB-03, 3rd Anniversary, Heroines). <b>Preorder OP-17</b> ("The World's Strongest Warriors," Aug 26 — first Treasure Rare) at MSRP through 2–3 channels. Visit 4–6 local game stores; open preorder relationships. <b>Buy NO secondary sealed</b> while reprint supply lands.
+  </div></details>
+  <details><summary><span class="mo">Months 3–4</span> First flips &amp; the dip window</summary><div class="body">
+    Sell lottery/preorder product where spread &gt;25% after fees. Buy OP-16/OP-17 chase singles in their 2–4-month trough. Submit the first CGC bulk batch (3× rule, $100+ raw, English, pre-screened). Walk one Front Row / Collect-A-Con as a buyer — practice wave identification and dealer pricing.
+  </div></details>
+  <details><summary><span class="mo">Months 5–6</span> First harvest &amp; the honesty gate</summary><div class="body">
+    Sell into the November–December demand window. Close the books honestly: <b>if net margin after fees and self-employment tax is under 15%, cap this as a hobby and stop adding capital.</b>
+  </div></details>
+  <details><summary><span class="mo">Months 7–9</span> Catalyst positioning <span style="font-weight:400;color:var(--ink-dim)">(Q1 2027)</span></summary><div class="body">
+    Accumulate Alabasta-arc characters (Crocodile, Vivi, Luffy) and proven-set singles in the between-seasons trough ahead of Netflix S3. Deepen the best 1–2 LGS relationships into standing case preorders. Move graded inventory to eBay's $1,000+ low-fee lane.
+  </div></details>
+  <details><summary><span class="mo">Months 10–12</span> The fork</summary><div class="body">
+    After one full cycle, choose: <b>(a) allocation flipper</b> — more LGS/case volume, solo, 5–10 hrs/wk; or <b>(b) operator</b> — Whatnot lives or an OPTCG-finance content channel into the empty niche, 15+ hrs/wk, biggest ceiling. Add Tier 3 capital only if realized IRR beat your alternatives.
+  </div></details>
+  <details><summary><span class="mo">Months 13–24</span> Compound the edge</summary><div class="body">
+    Run the standing playbook every cycle: preorder at MSRP → buy premium product at release → <b>sell reprint-exposed on announcement day</b> → buy proven sets in dips → sell into Q4. Build the three top-5% assets: an MSRP pipeline of 10+ cases/year, one owned channel with an audience, and a documented multi-cycle P&amp;L — something almost no one in this niche can show.
+  </div></details>
+</div></section>
+
+<!-- ============ SECRETS ============ -->
+<section id="secrets"><div class="wrap">
+  <h2><span class="num">§7</span>Secrets — non-obvious edges that survived the debate</h2>
+  <p class="lede">Eleven edges that held up after the bear tried to kill them and the fact-checker tried to disprove them.</p>
+  <div class="grid g2">
+    <div class="card"><h4><span class="n">1</span>Bandai telegraphs every crash</h4><p>Reprints, lotteries, rotations — all pre-announced. Standing rule: sell exposed inventory on announcement day, re-buy at MSRP via the lottery. <b>Bandai's anti-flipper policy becomes your sourcing mechanism.</b></p></div>
+    <div class="card"><h4><span class="n">2</span>Chance-to-buy is a free option</h4><p>Entering costs nothing; losing costs nothing; winning = MSRP basis against elevated secondary. Enter every window regardless of market view.</p></div>
+    <div class="card"><h4><span class="n">3</span>Print-wave ID is the real sealed moat</h4><p>Public comps are ambiguous by 3–30× because most participants can't tell waves apart. A few weeks learning the physical tells lets you buy mislabeled Wave 1 at Wave 2 prices.</p></div>
+    <div class="card"><h4><span class="n">4</span>The fee stack inverts at the high end</h4><p>eBay ~6.6% + free authentication above $1,000; Whatnot 0% above $1,500. Concentrate in fewer, bigger, authenticated pieces — don't fragment.</p></div>
+    <div class="card"><h4><span class="n">5</span>Block X = rotation-proof</h4><p>All Manga Rares are tournament-legal in perpetuity (fact-checked vs TCGplayer's rotation guide). The only card class with structurally protected dual demand.</p></div>
+    <div class="card"><h4><span class="n">6</span>The PSA pause is a two-sided trade</h4><p>Bulk economics moved to CGC at $15 — and throttled PSA-10 supply props up existing slab comps while the pause lasts.</p></div>
+    <div class="card"><h4><span class="n">7</span>Pre-2026 shrink is a closed category</h4><p>The Jan 2026 shrink-removal policy means Official-Shop factory-shrink inventory can never be created again — scarcity that survives even reprints.</p></div>
+    <div class="card"><h4><span class="n">8</span>Show dealers misprice anime stock</h4><p>Sports-card-focused vendors systematically misprice OPTCG. Vendor-row want-list buying at setup — and SoCal has the densest show calendar in the country.</p></div>
+    <div class="card"><h4><span class="n">9</span>The finance-media seat is empty</h4><p>No native OPTCG finance voice above ~58K subs. An analytical operator publishing an audited P&amp;L would own the only verifiable track record in the niche. <b>The asymmetric bet in the whole plan.</b></p></div>
+    <div class="card"><h4><span class="n">10</span>Netflix S3 is confirmed &amp; wrapped</h4><p>S2 did +215% YoY on Luffy cards. The late-2026 trough is the Alabasta positioning window (Crocodile, Vivi) before mainstream demand returns in 2027.</p></div>
+    <div class="card"><h4><span class="n">11</span>Taxes flip from drag to tool</h4><p>The median hobbyist eats 13–15% fees AND full taxation. The Schedule C operator deducts the whole stack. Bookkeeping is an edge over cash-basis competitors.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ UNKNOWNS ============ -->
+<section id="unknowns"><div class="wrap">
+  <h2><span class="num">§8</span>Epistemics — what we don't know</h2>
+  <p class="lede">An honest edge requires knowing where the data is bad. The fact-checker flagged all of this.</p>
+  <ul class="clean x">
+    <li>This niche's public price data is <b>contaminated</b> (AI/SEO aggregator guides; OP-01 comps span 30×). Every figure on this page is directional until checked against live eBay solds by language + wave.</li>
+    <li>The <b>English-premium question</b> — does simultaneous global release compress it? — is genuinely unresolved, and it's the single biggest open risk to EN sealed accumulation.</li>
+    <li><b>Gem-rate claims contradict</b> (80–90% vs "scarce"). Never grade on vibes; run per-card EV with GemRate pop data.</li>
+    <li><b>Bankroll tiers are single-source heuristics.</b> No verifiable flipper income distribution exists anywhere — "top 5%" is unmeasurable, hence the operator definition (pipeline + channel + P&amp;L) used here.</li>
+    <li>The game is <b>4 years old with zero complete market cycles</b>, and the manga ends ~2030–2033. Plan exits; don't marry inventory.</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap foot-note">
+  <p><b style="color:var(--ink)">Methodology.</b> Built July 4, 2026 from a multi-agent pipeline: six parallel web-research agents (81 sourced findings) → independent bull &amp; bear debate agents → a fact-checker that verified 17 decision-critical claims against fresh sources (catching inverted print-wave labels, a misnamed set, and the June 2026 PSA bulk pause) → a judge that reconciled the debate into the plan above.</p>
+  <p style="margin-top:12px" class="mono">Not financial advice. Prices are point-in-time (July 2026) and this market's public data is unusually noisy — verify everything against live sold comps before deploying capital.</p>
+</div></footer>
+
+<script>
+  const prog = document.getElementById('prog');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, {passive:true});
+</script>
+</body>
+</html>
